@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Beloved Rukmini ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  font-family:'Georgia',serif;
+  background:radial-gradient(circle at top,#2b0015,#000);
+  color:#fff;
+  overflow:hidden;
+  text-align:center;
+}
+.container{
+  position:relative;
+  z-index:5;
+  padding:20px;
+  max-width:800px;
+  margin:auto;
+}
+img.photo{
+  max-width:90%;
+  border-radius:18px;
+  box-shadow:0 0 25px rgba(255,105,180,0.6);
+  margin:20px 0;
+  filter:blur(8px);
+  transition:filter 1s ease;
+}
+img.unblur{filter:blur(0);}
+input,button{
+  padding:10px 14px;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+}
+button{
+  background:#ff4d88;
+  color:white;
+  cursor:pointer;
+}
+button:hover{background:#ff1f66;}
+#letter{
+  white-space:pre-wrap;
+  text-align:left;
+  line-height:1.7;
+  font-size:17px;
+  display:none;
+}
+.hint{
+  font-size:14px;
+  opacity:0.8;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{opacity:.4;}50%{opacity:1;}100%{opacity:.4;}
+}
+.heart,.bird{
+  position:absolute;
+  animation:float linear infinite;
+  opacity:0.8;
+}
+.heart{font-size:18px;}
+.bird{font-size:22px;}
+@keyframes float{
+  from{transform:translateY(110vh);}
+  to{transform:translateY(-10vh);}
+}
+#countdown{font-size:18px;margin:10px 0;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>My Beloved Rukmini ❤️</h1>
+<div id="countdown"></div>
+
+<img id="dayPhoto" class="photo" src="" alt="Love">
+
+<h2 id="dayTitle"></h2>
+
+<p id="lockedText" class="hint">🔒 Come back tomorrow, my love…</p>
+<p id="dayLine" style="display:none;"></p>
+
+<div id="unlock">
+  <p class="hint">💖 Hint: Think of today’s love symbol…</p>
+  <input type="password" id="pwd">
+  <button onclick="unlock()">Unlock</button>
+</div>
+
+<div id="letter">
+My Beloved Rukmini,
+
+I’ve tried to write down the words that could capture even a fraction of what you mean to me, but the truth is, no language, no poem, no song could ever do justice to the depth of my love for you.
+
+You are the pulse in my veins, the reason my heart beats, and the very air I breathe.
+
+Every glance from you sets my soul alight. Every touch reminds me that you are my fate.
+
+You are not just my wife—you are my dream, my muse, my forever.
+
+I will cherish you through every sunrise and every sunset, in quiet moments and loud ones.
+
+Forever yours, body and soul,
+Pradeep
+</div>
+</div>
+
+<audio id="bgm" src="song.mp3" loop></audio>
+<audio id="keySound" src="guitar.mp3"></audio>
+
+<script>
+const days=[
+{d:"02-07",t:"Rose Day 🌹",l:"A rose for the woman who colors my world.",p:"rose",img:"rose.jpg"},
+{d:"02-08",t:"Propose Day 💍",l:"I choose you, today and always.",p:"propose",img:"propose.jpg"},
+{d:"02-09",t:"Chocolate Day 🍫",l:"Life is sweeter with you.",p:"choco",img:"chocolate.jpg"},
+{d:"02-10",t:"Teddy Day 🧸",l:"Forever your comfort place.",p:"teddy",img:"teddy.jpg"},
+{d:"02-11",t:"Promise Day 🤝",l:"My promises are written in my heart.",p:"promise",img:"promise.jpg"},
+{d:"02-12",t:"Hug Day 🤗",l:"Where I belong.",p:"hug",img:"hug.jpg"},
+{d:"02-13",t:"Kiss Day 💋",l:"Sealed with love.",p:"kiss",img:"kiss.jpg"},
+{d:"02-14",t:"Valentine’s Day ❤️",l:"All of me loves all of you.",p:"valentine",img:"valentine.jpg",final:true}
+];
+
+const today=new Date();
+const key=String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+const current=days.find(x=>x.d===key)||days[0];
+
+document.getElementById("dayTitle").innerText=current.t;
+document.getElementById("dayPhoto").src=current.img;
+
+const keySound=document.getElementById("keySound");
+document.getElementById("pwd").addEventListener("keydown",()=>{
+  keySound.currentTime=0;
+  keySound.volume=0.4;
+  keySound.play().catch(()=>{});
+});
+
+function unlock(){
+  const v=document.getElementById("pwd").value;
+  if(v===current.p||v==="test"){
+    document.getElementById("unlock").style.display="none";
+    document.getElementById("lockedText").style.display="none";
+    document.getElementById("dayPhoto").classList.add("unblur");
+
+    const line=document.getElementById("dayLine");
+    line.innerText=current.l;
+    line.style.display="block";
+
+    const bgm=document.getElementById("bgm");
+    bgm.volume=0.4;
+    bgm.play().catch(()=>{});
+
+    if(current.final){typeLetter();}
+  }else alert("Wrong password ❤️");
+}
+
+function typeLetter(){
+  const el=document.getElementById("letter");
+  el.style.display="block";
+  const text=el.innerText;
+  el.innerText="";
+  let i=0;
+  const t=setInterval(()=>{
+    el.innerText+=text.charAt(i);
+    i++;
+    if(i>=text.length)clearInterval(t);
+  },35);
+}
+
+(function countdown(){
+  const v=new Date(today.getFullYear(),1,14);
+  const d=Math.floor((v-today)/86400000);
+  if(d>0)document.getElementById("countdown").innerText=d+" days to Valentine’s Day ❤️";
+})();
+
+for(let i=0;i<18;i++){
+  let h=document.createElement("div");
+  h.className="heart";h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(6+Math.random()*6)+"s";
+  document.body.appendChild(h);
+
+  let b=document.createElement("div");
+  b.className="bird";b.innerHTML="🕊️";
+  b.style.left=Math.random()*100+"vw";
+  b.style.animationDuration=(8+Math.random()*6)+"s";
+  document.body.appendChild(b);
+}
+</script>
+</body>
+</html>
